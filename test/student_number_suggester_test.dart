@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rcsn_mobile_app/core/constants/academic_structure.dart';
+import 'package:rcsn_mobile_app/core/utils/student_number.dart';
 import 'package:rcsn_mobile_app/core/utils/student_number_suggester.dart';
 import 'package:rcsn_mobile_app/data/models/intake.dart';
 
@@ -64,8 +65,17 @@ void main() {
         StudentNumberSuggester.prefixFor(
           intake: 'JULY26',
           track: ProgramType.diplomaExtensionNursing,
+          lead: 'adm',
         ),
         'ADM-JULY26-DNE-',
+      );
+      // No school code set yet: nothing is built in.
+      expect(
+        StudentNumberSuggester.prefixFor(
+          intake: 'JULY26',
+          track: ProgramType.diplomaExtensionNursing,
+        ),
+        'JULY26-DNE-',
       );
       expect(
         StudentNumberSuggester.prefixFor(
@@ -75,6 +85,13 @@ void main() {
         ),
         'RCSN-JULY26-CM-',
       );
+    });
+
+    test("takes the school's code from the Registrar's formats", () {
+      expect(StudentNumber.leadFromFormats(['RCSN-JULY##-CM-###']), 'RCSN');
+      expect(StudentNumber.leadFromFormats(['@@-#-###', 'abc-##']), 'ABC');
+      expect(StudentNumber.leadFromFormats(['###/@@']), '');
+      expect(StudentNumber.leadFromFormats(const []), '');
     });
 
     test('every track has a code', () {

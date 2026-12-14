@@ -78,11 +78,25 @@ extension _StudentAdmissionFields on _AdminStudentsScreenState {
     if (intake == null || track == null) return;
     final set = intake.setFor(track);
     _setController.text = set == null ? '' : Intake.formatSet(set);
+    final lead = await _schoolNumberLead();
+    if (!mounted) return;
     _prefixController.text = StudentNumberSuggester.prefixFor(
       intake: intake.label,
       track: track,
+      lead: lead,
     );
     await _suggestNumber();
+  }
+
+  /// The school's own code from the formats its Registrar set; blank if none
+  /// or unreadable (the Registrar can type any prefix).
+  Future<String> _schoolNumberLead() async {
+    try {
+      return StudentNumber.leadFromFormats(
+          await StudentNumberRepository().load());
+    } on AppFailure {
+      return '';
+    }
   }
 
   /// Puts the next free number under the prefix in the number field.

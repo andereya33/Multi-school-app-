@@ -2,7 +2,8 @@ import '../constants/academic_structure.dart';
 import 'student_number.dart';
 
 /// Suggests the next student number for an intake and track. A number looks
-/// like `ADM-JULY26-DNE-024`: a prefix, then a running number. Nothing about
+/// like `RCSN-JULY26-DNE-024`: the school's own code (set in its profile),
+/// the intake, the track, then a running number. Nothing about
 /// the prefix is fixed: the Registrar can type any prefix, and the suggestion
 /// is the highest running number under it plus one. The Registrar can always
 /// overwrite the suggestion.
@@ -19,15 +20,14 @@ class StudentNumberSuggester {
     ProgramType.diplomaExtensionMidwifery: 'DME',
   };
 
-  /// The usual leading part of a number.
-  static const String defaultLead = 'ADM';
-
-  /// `ADM-JULY26-DNE-` for the usual lead, intake `JULY26` and a diploma
-  /// extension nursing student.
+  /// `RCSN-JULY26-DNE-` for the school code `RCSN`, intake `JULY26` and a
+  /// diploma extension nursing student. [lead] is the school's own code; a
+  /// school that has not set one gets `JULY26-DNE-`, and the Registrar can type
+  /// any prefix.
   static String prefixFor({
     required String intake,
     required ProgramType track,
-    String lead = defaultLead,
+    String lead = '',
   }) {
     final parts = [lead, intake, trackCodes[track] ?? '']
         .map((p) => p.trim().toUpperCase())

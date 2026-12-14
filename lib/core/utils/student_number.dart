@@ -24,6 +24,22 @@ class StudentNumber {
     return null;
   }
 
+  /// The school's own code at the front of its numbers, taken from the
+  /// Registrar's formats: the first segment before a `-` in the first format
+  /// whose first segment is plain text (`RCSN` from `RCSN-JULY##-CM-###`).
+  /// Blank if no format gives one; the Registrar can type any prefix.
+  static String leadFromFormats(List<String> formats) {
+    for (final format in formats) {
+      final parts = normalize(format).split('-');
+      if (parts.length > 1 &&
+          parts.first.isNotEmpty &&
+          !RegExp(r'[#@*]').hasMatch(parts.first)) {
+        return parts.first;
+      }
+    }
+    return '';
+  }
+
   /// Null if [format] can be saved.
   static String? formatError(String format) =>
       _formatShape.hasMatch(normalize(format))

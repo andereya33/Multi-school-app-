@@ -10,6 +10,7 @@ import '../../../data/models/intake.dart';
 import '../../../data/models/reentry.dart';
 import '../../../data/models/student_record.dart';
 import '../../../data/repositories/intake_repository.dart';
+import '../../../data/repositories/student_number_repository.dart';
 import '../../../data/repositories/student_reentry_repository.dart';
 import '../../../data/repositories/student_repository.dart';
 import '../../../widgets/common/app_loading_indicator.dart';
@@ -133,9 +134,17 @@ class _ReentrySheetScreenState extends State<ReentrySheetScreen> {
   Future<void> _suggestNumber() async {
     final intake = _intake;
     if (intake == null) return;
+    var lead = '';
+    try {
+      lead = StudentNumber.leadFromFormats(
+          await StudentNumberRepository().load());
+    } on AppFailure {
+      // No format to take a school code from: the prefix is built without it.
+    }
     final prefix = StudentNumberSuggester.prefixFor(
       intake: intake,
       track: _s.programType,
+      lead: lead,
     );
     try {
       final existing = await StudentRepository().numbersWithPrefix(prefix);
