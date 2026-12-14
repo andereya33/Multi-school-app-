@@ -3,7 +3,7 @@ class StorageConfig {
   StorageConfig._();
 
   /// Change this if the Worker is renamed or moved.
-  static const String _deployed = 'https://rcsn-files.andereya8.workers.dev';
+  static const String _deployed = 'https://multi-school-app.andereya8.workers.dev';
 
   static const String _fromBuild = String.fromEnvironment('STORAGE_URL');
 

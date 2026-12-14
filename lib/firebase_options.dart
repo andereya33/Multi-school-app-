@@ -1,4 +1,4 @@
-// Firebase options for rcsn-app (Android, Windows); regenerate with FlutterFire
+// Firebase options for mult-school-app-1 (Android, Windows); regenerate with FlutterFire
 // CLI.
 // ignore_for_file: type=lint
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
@@ -31,20 +31,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCPjOVpEoRUz27nLvViIe3u4XhKv26Hke8',
-    appId: '1:451785158608:android:d4fd170abad49c7ca9d3d5',
-    messagingSenderId: '451785158608',
-    projectId: 'rcsn-app',
-    storageBucket: 'rcsn-app.firebasestorage.app',
+    apiKey: 'AIzaSyAkGOT6v2gDGQYiQWu7Z12zV-BmSSHGYME',
+    appId: '1:24728410972:android:4458c90db423d9cd9bbf99',
+    messagingSenderId: '24728410972',
+    projectId: 'mult-school-app-1',
+    storageBucket: 'mult-school-app-1.firebasestorage.app',
   );
   // Windows apps register as web apps, hence `web` in the id.
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBqFaLg_wpQ5cffSoO9yx_jxPF5XAXZ_MM',
-    appId: '1:451785158608:web:34adb2fd97610a9fa9d3d5',
-    messagingSenderId: '451785158608',
-    projectId: 'rcsn-app',
-    authDomain: 'rcsn-app.firebaseapp.com',
-    storageBucket: 'rcsn-app.firebasestorage.app',
-    measurementId: 'G-RXP00M5185',
+    apiKey: 'REPLACE_API_KEY',
+    appId: 'REPLACE_APP_ID',
+    messagingSenderId: '24728410972',
+    projectId: 'mult-school-app-1',
+    authDomain: 'mult-school-app-1.firebaseapp.com',
+    storageBucket: 'mult-school-app-1.firebasestorage.app',
   );
 }

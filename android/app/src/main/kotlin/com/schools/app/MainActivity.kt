@@ -1,4 +1,4 @@
-package com.school.app
+package com.schools.app
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

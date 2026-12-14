@@ -1,5 +1,5 @@
 {
-  "name": "rcsn-files-worker",
+  "name": "multi-school-app-worker",
   "private": true,
   "type": "module",
   "scripts": {

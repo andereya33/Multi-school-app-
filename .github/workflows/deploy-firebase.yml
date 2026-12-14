@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npx -y firebase-tools deploy --only firestore:rules,firestore:indexes --project rcsn-app --non-interactive 2>&1 | tee deploy-firestore.log
+          npx -y firebase-tools deploy --only firestore:rules,firestore:indexes --project mult-school-app-1 --non-interactive 2>&1 | tee deploy-firestore.log
 
       - name: Surface Firestore deploy errors
         if: failure()

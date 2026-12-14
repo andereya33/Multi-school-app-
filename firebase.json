@@ -3,16 +3,16 @@
     "platforms": {
       "android": {
         "default": {
-          "projectId": "rcsn-app",
-          "appId": "1:451785158608:android:d4fd170abad49c7ca9d3d5",
+          "projectId": "mult-school-app-1",
+          "appId": "1:24728410972:android:4458c90db423d9cd9bbf99",
           "fileOutput": "android/app/google-services.json"
         }
       },
       "dart": {
         "lib/firebase_options.dart": {
-          "projectId": "rcsn-app",
+          "projectId": "mult-school-app-1",
           "configurations": {
-            "android": "1:451785158608:android:d4fd170abad49c7ca9d3d5"
+            "android": "1:24728410972:android:4458c90db423d9cd9bbf99"
           }
         }
       }

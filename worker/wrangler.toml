@@ -1,4 +1,4 @@
-name = "rcsn-files"
+name = "multi-school-app"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
 workers_dev = true
@@ -6,10 +6,10 @@ workers_dev = true
 # The private R2 bucket. Leave its Public Development URL disabled.
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "rcsn-files-bucket"
+bucket_name = "multi-school-app"
 
 [vars]
-FIREBASE_PROJECT_ID = "rcsn-app"
+FIREBASE_PROJECT_ID = "mult-school-app-1"
 # Website origins allowed to call the Worker from a browser, comma separated,
 # e.g. "https://example.com,https://www.example.com". The Android app does not
 # need this.
