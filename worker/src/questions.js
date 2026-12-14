@@ -101,7 +101,7 @@ async function alertTutors(env, tools, questionId, subjectId, topic, subjectName
       title,
       body,
       sensitive: false,
-      fromName: 'RCSN',
+      fromName: 'School App',
       ref: { type: 'student_question', id: questionId },
       createdAt: new Date(),
       readAt: null,
@@ -112,7 +112,7 @@ async function alertTutors(env, tools, questionId, subjectId, topic, subjectName
     for (const device of devices) {
       if (typeof device.token !== 'string') continue;
       const result = await tools.sendPush(env, device.token, {
-        id: noticeId, title, body, sensitive: false, fromName: 'RCSN',
+        id: noticeId, title, body, sensitive: false, fromName: 'School App',
       });
       if (result.invalid) {
         await tools.deleteDocument(env, `notification_devices/${uid}/tokens/${device.id}`);

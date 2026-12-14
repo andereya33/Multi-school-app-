@@ -13,8 +13,8 @@ import 'widgets/common/offline_banner.dart';
 import 'widgets/staff/phone_prompt.dart';
 
 /// App root: providers and router, kept apart from main() for testing.
-class RcsnApp extends StatelessWidget {
-  const RcsnApp({super.key});
+class SchoolApp extends StatelessWidget {
+  const SchoolApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class RcsnApp extends StatelessWidget {
           );
 
           return MaterialApp.router(
-            title: 'RCSN Mobile App',
+            title: 'School App',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,

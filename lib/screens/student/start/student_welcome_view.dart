@@ -22,12 +22,12 @@ class StudentWelcomeView extends StatelessWidget {
       unawaited(StudentTopics.follow(['user_$uid']));
     }
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const StartHeading('Welcome to rcsn'),
+          const StartHeading('Welcome to School App'),
           const SizedBox(height: 8),
           if (student.isAwaitingVerification) ...[
             const Text(

@@ -15,7 +15,7 @@ class StudentAwaitingView extends StatelessWidget {
     final student = context.watch<StudentProvider>();
 
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

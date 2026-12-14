@@ -1,5 +1,5 @@
 {
-  "name": "rcsn-rules-tests",
+  "name": "school-rules-tests",
   "private": true,
   "description": "Firestore security rules tests (run under the Firebase emulator)",
   "scripts": {

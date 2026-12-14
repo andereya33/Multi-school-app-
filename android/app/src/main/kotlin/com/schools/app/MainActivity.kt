@@ -17,11 +17,11 @@ class MainActivity : FlutterActivity() {
     private fun createAlertChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
-            "rcsn_alerts",
-            "RCSN alerts",
+            "school_alerts",
+            "School App alerts",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Messages and notices from RCSN"
+            description = "Messages and notices from School App"
         }
         getSystemService(NotificationManager::class.java)
             .createNotificationChannel(channel)

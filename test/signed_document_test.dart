@@ -28,7 +28,7 @@ SignedDocument doc({
 
 ResultDocument sample() => ResultDocument(
       wording: {
-        'schoolName': 'RCSN',
+        'schoolName': 'School App',
         'signatory1': 'Registrar',
         'signatory2': 'Principal',
         'footer': 'Not valid without stamp.',
@@ -57,7 +57,7 @@ void main() {
     test('keeps wording, details, rows and summary', () {
       final back = ResultDocumentJson.fromJsonText(sample().toJsonText());
       expect(back.title, 'Semester Result Slip');
-      expect(back.wording['schoolName'], 'RCSN');
+      expect(back.wording['schoolName'], 'School App');
       expect(back.details.map((d) => '${d.label}=${d.value}'),
           ['Name=Mary', 'Date issued=1 Jan']);
       expect(back.sections.single.heading, 'Year 1, Semester 1');

@@ -5,7 +5,7 @@ import 'package:rcsn_mobile_app/data/repositories/setup_repository.dart';
 void main() {
   test('all three codes are written, and a blank one is never verified', () {
     const bio = SchoolBio(
-      name: ' RCSN ',
+      name: ' School App ',
       yearFounded: 2005,
       codes: {
         'moes': SchoolCode(value: ' ME/VOC/071 ', verified: true),
@@ -15,7 +15,7 @@ void main() {
     final map = bio.toMap();
     final codes = map['codes'] as Map;
 
-    expect(map['name'], 'RCSN');
+    expect(map['name'], 'School App');
     expect(codes.keys, ['moes', 'unmc', 'uhpab']);
     expect(codes['moes']['value'], 'ME/VOC/071');
     expect(codes['moes']['verified'], isTrue);
@@ -25,7 +25,7 @@ void main() {
 
   test('a stored bio reads back', () {
     const bio = SchoolBio(
-      name: 'RCSN',
+      name: 'School App',
       yearFounded: 2005,
       codes: {'uhpab': SchoolCode(value: 'U1', verified: true)},
     );

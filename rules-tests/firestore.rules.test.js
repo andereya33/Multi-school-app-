@@ -1,6 +1,6 @@
 'use strict';
 
-// Run with: firebase emulators:exec --only firestore --project demo-rcsn \
+// Run with: firebase emulators:exec --only firestore --project demo-school \
 //   "npm --prefix rules-tests test"
 // (CI does this in the `rules` job.)
 
@@ -43,7 +43,7 @@ const subject = {
 
 before(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-rcsn',
+    projectId: 'demo-school',
     firestore: {
       rules: fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8'),
     },
@@ -1346,7 +1346,7 @@ describe('attendance', () => {
 
 describe('result slip and transcript template', () => {
   const template = (uid, extra = {}) => ({
-    schoolName: 'RCSN', motto: '', address: '', contact: '', accreditation: '', slipTitle: 'Slip',
+    schoolName: 'School App', motto: '', address: '', contact: '', accreditation: '', slipTitle: 'Slip',
     transcriptTitle: 'Transcript', signatory1: 'Registrar', signatory2: 'Principal', footer: '',
     updatedBy: uid, updatedAt: serverTimestamp(), ...extra,
   });

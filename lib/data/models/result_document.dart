@@ -27,13 +27,13 @@ class DocumentTemplate {
   /// The limit on each field. The rules check the same.
   static const int maxLength = 200;
 
-  /// From www.rcsn.ac.ug and the school badge.
+  /// Starting values for a new school; each school edits its own.
   static const DocumentTemplate defaults = DocumentTemplate({
     'schoolName': 'Rakai Community School of Nursing',
     // As on the school badge.
     'motto': 'We serve for better health',
     'address': 'Rakai Town Council, Rakai, Uganda',
-    'contact': 'www.rcsn.ac.ug',
+    'contact': '',
     // Filled from the school's verified codes, never typed.
     'accreditation': '',
     'slipTitle': 'Semester Result Slip',

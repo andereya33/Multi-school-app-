@@ -68,7 +68,7 @@ class _FakeStaffRepository implements StaffRepository {
     return StaffAccount(
       id: uid,
       name: 'Bursar',
-      email: 'bursar@rcsn.test',
+      email: 'bursar@school.test',
       role: UserRole.bursar,
       status: StaffStatus.active,
     );
@@ -133,7 +133,7 @@ void main() {
         tutorRepository: _FakeTutorRepository(),
       );
       await provider.signIn(
-        email: 'bursar@rcsn.test',
+        email: 'bursar@school.test',
         password: 'x',
         door: LoginDoor.staff,
       );
@@ -166,7 +166,7 @@ void main() {
     late Directory temp;
 
     setUp(() async {
-      root = await Directory.systemTemp.createTemp('rcsn_offline_');
+      root = await Directory.systemTemp.createTemp('school_offline_');
       documents = await Directory('${root.path}/documents').create();
       temp = await Directory('${root.path}/temp').create();
       PathProviderPlatform.instance = _FakePaths(documents.path, temp.path);

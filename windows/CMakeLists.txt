@@ -107,7 +107,7 @@ install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   CONFIGURATIONS Profile;Release
   COMPONENT Runtime)
 
-# RCSN: Firebase plugin warnings are not build errors.
+# School App: Firebase plugin warnings are not build errors.
 foreach(firebase_target firebase_core_plugin firebase_auth_plugin cloud_firestore_plugin)
   if(TARGET ${firebase_target})
     target_compile_options(${firebase_target} PRIVATE /WX- /wd4238)

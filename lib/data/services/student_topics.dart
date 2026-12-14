@@ -22,11 +22,11 @@ class StudentTopics {
       if (names.isNotEmpty) await messaging.requestPermission();
       for (final name in old) {
         if (!names.contains(name)) {
-          await messaging.unsubscribeFromTopic('rcsn_$name');
+          await messaging.unsubscribeFromTopic('school_$name');
         }
       }
       for (final name in names) {
-        await messaging.subscribeToTopic('rcsn_$name');
+        await messaging.subscribeToTopic('school_$name');
       }
       await prefs.setStringList(_key, names);
     } catch (_) {

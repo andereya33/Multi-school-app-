@@ -28,31 +28,31 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path windows)) {
-            flutter create --platforms=windows --project-name rcsn_mobile_app --org org.rcsn .
+            flutter create --platforms=windows --project-name rcsn_mobile_app --org org.school .
             git checkout -- lib test pubspec.yaml android
             git clean -fdq test
           }
 
-      - name: Apply the RCSN icon and window details
+      - name: Apply the School App icon and window details
         shell: pwsh
         run: |
           Copy-Item packaging/windows/app_icon.ico windows/runner/resources/app_icon.ico -Force
 
           $main = 'windows/runner/main.cpp'
-          (Get-Content $main -Raw) -replace 'window\.Create\(L"[^"]*"', 'window.Create(L"RCSN"' | Set-Content $main -NoNewline
+          (Get-Content $main -Raw) -replace 'window\.Create\(L"[^"]*"', 'window.Create(L"School App"' | Set-Content $main -NoNewline
 
           $rc = 'windows/runner/Runner.rc'
           $text = Get-Content $rc -Raw
-          $text = $text -replace '("CompanyName",\s*)"[^"]*"', '$1"Rakai Community School of Nursing"'
-          $text = $text -replace '("FileDescription",\s*)"[^"]*"', '$1"RCSN"'
-          $text = $text -replace '("ProductName",\s*)"[^"]*"', '$1"RCSN"'
+          $text = $text -replace '("CompanyName",\s*)"[^"]*"', '$1"School App"'
+          $text = $text -replace '("FileDescription",\s*)"[^"]*"', '$1"School App"'
+          $text = $text -replace '("ProductName",\s*)"[^"]*"', '$1"School App"'
           Set-Content $rc $text -NoNewline
 
           # The firebase_auth plugin compiles with warnings treated as errors
           # and trips on one warning under the runner's Visual Studio. Keep
           # the warning, but do not fail the build over it.
           $cmake = 'windows/CMakeLists.txt'
-          if (-not (Select-String -Path $cmake -Pattern 'RCSN: firebase plugin warnings' -Quiet)) {
+          if (-not (Select-String -Path $cmake -Pattern 'School App: firebase plugin warnings' -Quiet)) {
             Get-Content packaging/windows/firebase_warnings.cmake | Add-Content $cmake
           }
 
@@ -108,7 +108,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path 'build/windows/x64/runner/Release/*' -DestinationPath 'dist/RCSN-windows-x64.zip' -Force
+          Compress-Archive -Path 'build/windows/x64/runner/Release/*' -DestinationPath 'dist/SchoolApp-windows-x64.zip' -Force
 
       - name: Build the installer
         shell: pwsh
@@ -118,12 +118,12 @@ jobs:
             choco install innosetup -y --no-progress
           }
           $version = ((Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value) -split '\+' | Select-Object -First 1
-          & $iscc "/DAppVersion=$version" packaging/windows/rcsn.iss
+          & $iscc "/DAppVersion=$version" packaging/windows/school.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rcsn-windows
+          name: school-windows
           path: |
-            dist/RCSN-windows-x64.zip
-            dist/RCSN-Setup-*.exe
+            dist/SchoolApp-windows-x64.zip
+            dist/SchoolApp-Setup-*.exe

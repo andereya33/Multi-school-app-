@@ -61,7 +61,7 @@ class _PublicHomeScreenState extends State<PublicHomeScreen> {
       length: _tabs.length + 1,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('RCSN Public Space'),
+          title: const Text('School App Public Space'),
           actions: [
             if (canReadLog)
               IconButton(

@@ -32,7 +32,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Welcome to RCSN Mobile App',
+                'Welcome to School App',
                 textAlign: TextAlign.center,
                 style: AppTypography.heading2(context).copyWith(color: Colors.white),
               ),

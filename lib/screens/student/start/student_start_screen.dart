@@ -53,7 +53,7 @@ class _StudentErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final student = context.watch<StudentProvider>();
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

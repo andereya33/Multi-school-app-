@@ -137,7 +137,7 @@ void main() {
     test('prints who prepared and verified it under the signatures', () {
       final text = latin1.decode(resultPdf(
         ResultDocument(
-          wording: {'schoolName': 'RCSN', 'footer': 'Footer.'},
+          wording: {'schoolName': 'School App', 'footer': 'Footer.'},
           title: 'Slip',
           details: [],
           sections: [],

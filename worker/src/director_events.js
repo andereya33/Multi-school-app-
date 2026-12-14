@@ -10,7 +10,7 @@ const TERMINATION_EVENTS = {
   termination_proposed: {
     title: 'Principal termination proposed',
     body: (who) => `${who} proposed terminating the Principal. ` +
-      'Open RCSN to review it and approve.',
+      'Open School App to review it and approve.',
     holds: (proposal, caller) =>
       proposal.state === 'open' && proposal.createdBy === caller.uid,
   },
@@ -40,7 +40,7 @@ const REPLACEMENT_EVENTS = {
   replacement_proposed: {
     title: 'New Leading Director proposed',
     body: (who) => `${who} proposed replacing the Leading Director. ` +
-      'Open RCSN to review it.',
+      'Open School App to review it.',
     holds: (proposal, caller) =>
       proposal.state === 'open' && proposal.createdBy === caller.uid,
   },

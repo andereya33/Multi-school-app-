@@ -66,7 +66,7 @@ async function notify(env, tools, kind, endsOn, title, body) {
       title,
       body,
       fromUid: 'system',
-      fromName: 'RCSN',
+      fromName: 'School App',
       createdAt: new Date(),
       readAt: null,
     });

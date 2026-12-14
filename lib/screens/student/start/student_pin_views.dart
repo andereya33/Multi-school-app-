@@ -67,7 +67,7 @@ class _StudentSetPinViewState extends State<StudentSetPinView> {
   Widget build(BuildContext context) {
     final student = context.watch<StudentProvider>();
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Form(
         key: _formKey,
         child: Column(
@@ -132,7 +132,7 @@ class _StudentEnterPinViewState extends State<StudentEnterPinView> {
   Widget build(BuildContext context) {
     final student = context.watch<StudentProvider>();
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Form(
         key: _formKey,
         child: Column(

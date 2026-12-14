@@ -91,7 +91,7 @@ class _StudentSignInViewState extends State<StudentSignInView> {
     final isBusy = _busy || auth.isResolving;
 
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Form(
         key: _formKey,
         child: Column(

@@ -20,7 +20,7 @@ export async function sendPush(env, to, notice) {
           notification: {
             title: notice.sensitive ? 'New sensitive message' : notice.title,
             body: notice.sensitive
-              ? `You have a private message from ${notice.fromName}. Open RCSN to view it.`
+              ? `You have a private message from ${notice.fromName}. Open School App to view it.`
               : notice.body,
           },
           // Never put message text in the data payload. The app fetches the
@@ -30,7 +30,7 @@ export async function sendPush(env, to, notice) {
           // The channel is created by MainActivity.kt; keep the id in step.
           android: {
             priority: 'HIGH',
-            notification: { channel_id: 'rcsn_alerts' },
+            notification: { channel_id: 'school_alerts' },
           },
         },
       }),

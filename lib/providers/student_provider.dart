@@ -25,7 +25,7 @@ enum StudentStage {
   /// Email sign-in whose address is not verified yet.
   verifyEmail,
 
-  /// Signed in, no student number linked: "Welcome to rcsn".
+  /// Signed in, no student number linked: "Welcome to School App".
   welcome,
 
   /// The form: student number, full names, date of birth.

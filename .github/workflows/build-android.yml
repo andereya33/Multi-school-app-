@@ -46,7 +46,7 @@ jobs:
         run: |
           set -o pipefail
           (cd rules-tests && npm install --no-audit --no-fund)
-          npx -y firebase-tools emulators:exec --only firestore --project demo-rcsn "npm --prefix rules-tests test" 2>&1 | tee rules.log
+          npx -y firebase-tools emulators:exec --only firestore --project demo-school "npm --prefix rules-tests test" 2>&1 | tee rules.log
 
       - name: Surface rules errors
         if: failure()
@@ -125,7 +125,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rcsn-apks
+          name: school-apks
           path: build/app/outputs/flutter-apk/*-release.apk
 
       - name: Remove Android signing files

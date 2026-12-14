@@ -7,7 +7,7 @@ import 'package:rcsn_mobile_app/data/models/staff_account.dart';
 StaffAccount _director({bool leading = false}) => StaffAccount(
       id: 'd1',
       name: 'Mary Owner',
-      email: 'mary@rcsn.test',
+      email: 'mary@school.test',
       role: UserRole.director,
       status: StaffStatus.active,
       leading: leading,

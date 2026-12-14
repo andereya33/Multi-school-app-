@@ -20,7 +20,7 @@ enum SetupStatus {
 
 /// First-run state, remembered once done so offline students aren't blocked.
 class SetupProvider extends ChangeNotifier {
-  static const _prefsKey = 'rcsn_school_setup_complete';
+  static const _prefsKey = 'school_setup_complete';
 
   final SetupRepository _repository;
 

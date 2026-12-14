@@ -1,6 +1,6 @@
-# RCSN: Set up GitHub Actions secrets and variables
+# School App: Set up GitHub Actions secrets and variables
 
-How to configure a new GitHub repository so its Actions can build and deploy RCSN. Written 13 December 2026 for the repo ahimbisibwe3/rcsn. Follow it top to bottom the next time you move or re-create the repo.
+How to configure a new GitHub repository so its Actions can build and deploy School App. Written 13 December 2026 for the repo andereya33/Multi-school-app-. Follow it top to bottom the next time you move or re-create the repo.
 
 ## 1. What you are setting up
 
@@ -17,7 +17,7 @@ The workflows in `.github/workflows` build the Android and Windows apps and depl
 | ANDROID_KEYSTORE_PASSWORD | Secret | storePassword in android\key.properties |
 | ANDROID_KEY_PASSWORD | Secret | keyPassword in android\key.properties |
 | ANDROID_KEY_ALIAS | Secret | keyAlias in android\key.properties (upload) |
-| STORAGE_URL | Variable | Your Worker address, for example https://rcsn-files.andereya8.workers.dev |
+| STORAGE_URL | Variable | Your Worker address, for example https://multi-school-app.andereya8.workers.dev |
 
 A tenth secret, STUDENT_PIN_KEY, is **not** stored in GitHub. It lives only on the Worker (section 4).
 
@@ -48,7 +48,7 @@ The email address you use to sign in to Cloudflare.
 This value can be read again at any time, so it never needs to be regenerated.
 
 ### FIREBASE_SERVICE_ACCOUNT
-1. In Firebase console, open project rcsn-app, then **Project settings**, then **Service accounts**.
+1. In Firebase console, open project mult-school-app-1, then **Project settings**, then **Service accounts**.
 2. Tap **Generate new private key**, then **Generate key**. A .json file downloads.
 3. Open it in Notepad, copy **all** of it, and paste it as the secret value.
 4. Once the new repo works, delete the old key in the same Firebase page.
@@ -68,7 +68,7 @@ Common mistake: starting the line at `New-Object` and leaving out `$b = `. That 
 ### ANDROID_KEYSTORE_BASE64
 This is your signing file, upload-keystore.jks, encoded as text. Use the **full path** to the file:
 
-`[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\Users\Andrew\rcsn\android\upload-keystore.jks")) | Set-Clipboard`
+`[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\Users\Andrew\Multi-school-app-\android\upload-keystore.jks")) | Set-Clipboard`
 
 A relative path such as `upload-keystore.jks` fails even after `cd android`, because PowerShell's cd does not change the folder that .NET uses. Paste immediately; anything else you copy replaces it.
 

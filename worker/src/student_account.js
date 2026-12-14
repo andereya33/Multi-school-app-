@@ -295,9 +295,9 @@ export async function decideClaim(request, env, tools) {
     });
   }
   try {
-    await tools.sendPush?.(env, { topic: `rcsn_user_${uid}` }, {
+    await tools.sendPush?.(env, { topic: `school_user_${uid}` }, {
       id: `claim_${uid}`, title: 'Student account',
-      body: 'Your account has been reviewed. Open RCSN.', sensitive: false,
+      body: 'Your account has been reviewed. Open School App.', sensitive: false,
     });
   } catch (error) {
     console.error('Claim decision push failed', error.message);

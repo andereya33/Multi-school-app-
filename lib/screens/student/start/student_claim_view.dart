@@ -74,7 +74,7 @@ class _StudentClaimViewState extends State<StudentClaimView> {
     final mismatch = error is StudentAccountFailure && error.status == 403;
 
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Form(
         key: _formKey,
         child: Column(

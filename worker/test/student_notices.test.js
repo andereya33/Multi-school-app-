@@ -33,7 +33,7 @@ describe('student notices', () => {
   it('pushes to the chosen group', async () => {
     const t = tools('principal');
     await sendStudentNotice(post(notice), {}, t);
-    assert.deepEqual(t.topics, ['rcsn_p_certificateNursing_y_2']);
+    assert.deepEqual(t.topics, ['school_p_certificateNursing_y_2']);
   });
 
   it('refuses other staff', async () => {

@@ -13,7 +13,7 @@ const json = (data) => new Response(JSON.stringify(data), {
   headers: { 'Content-Type': 'application/json' },
 });
 
-// Also the FCM topic names (with an rcsn_ prefix); the app builds the same ones.
+// Also the FCM topic names (with a school_ prefix); the app builds the same ones.
 export function audienceFor(programmes, years) {
   if (programmes.length && years.length) {
     return programmes.flatMap((p) => years.map((y) => `p_${p}_y_${y}`));
@@ -49,7 +49,7 @@ export async function sendStudentNotice(request, env, tools) {
   let failed = 0;
   for (const key of audience) {
     try {
-      const result = await tools.sendPush(env, { topic: `rcsn_${key}` }, {
+      const result = await tools.sendPush(env, { topic: `school_${key}` }, {
         id: requestId, title, body, sensitive: false, fromName: staff.name,
       });
       if (!result.sent) failed++;

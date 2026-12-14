@@ -174,11 +174,11 @@ describe('FCM sensitivity redaction', () => {
         fromName: 'Bursar',
       });
       assert.equal(sentMessage.notification.title, 'New sensitive message');
-      assert.equal(sentMessage.notification.body, 'You have a private message from Bursar. Open RCSN to view it.');
+      assert.equal(sentMessage.notification.body, 'You have a private message from Bursar. Open School App to view it.');
       assert.deepEqual(sentMessage.data, { noticeId: 'notice-123' });
       assert.equal(JSON.stringify(sentMessage).includes('420000'), false);
       assert.equal(sentMessage.android.priority, 'HIGH');
-      assert.equal(sentMessage.android.notification.channel_id, 'rcsn_alerts');
+      assert.equal(sentMessage.android.notification.channel_id, 'school_alerts');
     } finally {
       globalThis.fetch = originalFetch;
     }

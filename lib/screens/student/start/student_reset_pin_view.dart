@@ -65,7 +65,7 @@ class _StudentResetPinViewState extends State<StudentResetPinView> {
   Widget build(BuildContext context) {
     final student = context.watch<StudentProvider>();
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Form(
         key: _formKey,
         child: Column(

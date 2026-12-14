@@ -87,7 +87,7 @@ export async function approvalEvent(request, env, tools) {
   } else if (event === 'requested' || event === 'decided') {
     const action = await tools.read(env, `pending_actions/${id}`);
     if (!action || !SENIORS.includes(action.senior)) throw nothing();
-    const summary = String(action.summary || 'Open RCSN to view it.').slice(0, 1000);
+    const summary = String(action.summary || 'Open School App to view it.').slice(0, 1000);
     const ref = { type: 'pending_action', id };
     if (event === 'requested') {
       if (action.status !== 'pending' || action.requestedBy !== uid) throw nothing();

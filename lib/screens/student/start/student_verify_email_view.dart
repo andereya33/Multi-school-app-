@@ -23,7 +23,7 @@ class _StudentVerifyEmailViewState extends State<StudentVerifyEmailView> {
     final error = student.lastError;
 
     return AuthScaffold(
-      title: 'RCSN Student Access',
+      title: 'School App Student Access',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
