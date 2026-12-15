@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// The platform database: the list of schools. Edited only by the app owner
+// with admin credentials, which do not go through these rules, so nothing here
+// can be written from the app. Each school's own data lives in its own database.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // `schools/{id}` holds public fields only: name, database, status. Anyone
+    // can read one school (the app needs it to open that school). Only live
+    // schools can be listed, for the Choose school screen.
+    match /schools/{schoolId} {
+      allow get: if true;
+      allow list: if resource.data.status == 'active';
+      allow write: if false;
+    }
+
+    // Everything else is private to the owner and the Worker: a school's
+    // registration numbers, director, subscription, and the unique-number index.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

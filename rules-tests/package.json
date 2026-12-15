@@ -3,7 +3,8 @@
   "private": true,
   "description": "Firestore security rules tests (run under the Firebase emulator)",
   "scripts": {
-    "test": "mocha --exit --timeout 20000 firestore.rules.test.js"
+    "test": "mocha --exit --timeout 20000 firestore.rules.test.js",
+    "test:platform": "mocha --exit --timeout 20000 platform.rules.test.js"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^4.0.1",
