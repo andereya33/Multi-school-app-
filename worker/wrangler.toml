@@ -14,6 +14,11 @@ FIREBASE_PROJECT_ID = "mult-school-app-1"
 # e.g. "https://example.com,https://www.example.com". The Android app does not
 # need this.
 ALLOWED_ORIGINS = ""
+# "false" keeps working on the legacy default database when a request names no
+# school. Set "true" once every app sends its school (phase 2): then a request
+# without a school is refused and jobs run only for the schools in the
+# platform database.
+REQUIRE_SCHOOL = "false"
 
 # Daily, East Africa Time is UTC+3. 03:00 UTC (06:00): the Trash reminder and
 # clean. 03:10 UTC (06:10): the semester rollover and the calendar reminder. Keep

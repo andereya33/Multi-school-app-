@@ -2,7 +2,7 @@
 // student's Bearer token, or {code, guardian, answers} for parents (two of
 // ANSWER_FIELDS).
 
-import { HttpError } from './common.js';
+import { HttpError, documentsRoot } from './common.js';
 import { firestore, read, query } from './service_account.js';
 import { accountStudent } from './student_session.js';
 
@@ -33,7 +33,7 @@ const bioKey = (number) =>
 // Atomic count, so parallel lookups can't beat the limit. `key` is the
 // student's key, or `code_<CODE>` when the payment code names no student.
 async function count(env, key, by) {
-  const name = `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/fee_attempts/${key}_${kampalaDay()}`;
+  const name = `${documentsRoot(env)}/fee_attempts/${key}_${kampalaDay()}`;
   const result = await firestore(env, ':commit', {
     method: 'POST',
     body: JSON.stringify({

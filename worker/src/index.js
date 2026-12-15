@@ -25,6 +25,7 @@ import { authorize } from './access.js';
 import { HttpError } from './common.js';
 import { getDocument, findContentRecord } from './documents.js';
 import { fees } from './fees.js';
+import { forEachSchool, scopeToSchool } from './school.js';
 import { publicFile } from './public.js';
 import { verifyIdToken, verifyIdTokenClaims } from './token.js';
 import {
@@ -166,7 +167,7 @@ function withCors(request, env, response) {
   const out = new Response(response.body, response);
   out.headers.set('Access-Control-Allow-Origin', origin);
   out.headers.set('Access-Control-Allow-Methods', 'GET, PUT, POST, DELETE, OPTIONS');
-  out.headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Device-Id');
+  out.headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Device-Id, X-School-Id');
   out.headers.set('Access-Control-Max-Age', '86400');
   out.headers.append('Vary', 'Origin');
   return out;
@@ -374,7 +375,9 @@ export default {
   async fetch(request, env) {
     let response;
     try {
-      response = await handle(request, env);
+      // Which school's database this request works in (see school.js).
+      const scoped = request.method === 'OPTIONS' ? env : await scopeToSchool(request, env);
+      response = await handle(request, scoped);
     } catch (e) {
       if (!(e instanceof HttpError)) console.error(e);
       response = json(e.status || 500, {
@@ -390,11 +393,14 @@ export default {
   async scheduled(event, env, ctx) {
     const job =
       event.cron === ROLLOVER_CRON
-        ? ['Rollover', () => runRolloverJob(env)]
+        ? ['Rollover', (e) => runRolloverJob(e)]
         : event.cron === ACCESS_CLEANUP_CRON
-          ? ['Access cleanup', () => runAccessCleanup(env,
+          ? ['Access cleanup', (e) => runAccessCleanup(e,
               { query, deleteDocuments })]
-          : ['Trash', () => runTrashJob(env)];
-    ctx.waitUntil(job[1]().catch((e) => console.error(`${job[0]} job failed`, e)));
+          : ['Trash', (e) => runTrashJob(e)];
+    // One school at a time, each in its own database.
+    ctx.waitUntil(
+      forEachSchool(env, job[1]).catch((e) => console.error(`${job[0]} job failed`, e)),
+    );
   },
 };

@@ -1,6 +1,6 @@
 // Firestore reads and writes with the service account.
 
-import { HttpError, firestoreBase } from './common.js';
+import { HttpError, documentsRoot, firestoreBase } from './common.js';
 
 // ---------------------------------------------------------------- Service account
 
@@ -175,7 +175,7 @@ export async function mergeDocument(env, path, data) {
 // Deletes up to 500 documents in one request (one Worker subrequest).
 export async function deleteDocuments(env, paths) {
   if (paths.length === 0) return;
-  const root = `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+  const root = documentsRoot(env);
   const response = await serviceFirestoreRequest(env, ':commit', {
     method: 'POST',
     body: JSON.stringify({ writes: paths.map((p) => ({ delete: `${root}/${p}` })) }),
@@ -187,7 +187,7 @@ export async function deleteDocuments(env, paths) {
 // (one Worker subrequest). A document that does not exist fails the commit.
 export async function updateDocuments(env, items) {
   if (items.length === 0) return;
-  const root = `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+  const root = documentsRoot(env);
   const response = await serviceFirestoreRequest(env, ':commit', {
     method: 'POST',
     body: JSON.stringify({
@@ -205,7 +205,7 @@ export async function updateDocuments(env, items) {
 // is missing) and returns the new value. Parallel requests cannot both see
 // the old value.
 export async function incrementCounter(env, path, field = 'failures', by = 1) {
-  const name = `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/${path}`;
+  const name = `${documentsRoot(env)}/${path}`;
   const result = await firestore(env, ':commit', {
     method: 'POST',
     body: JSON.stringify({

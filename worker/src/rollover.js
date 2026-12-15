@@ -12,6 +12,7 @@
 // Touches only `students` (year, semester, rolledFor), its own notices and the
 // markers on `settings/semester`.
 
+import { documentsRoot } from './common.js';
 import {
   createDocument,
   mergeDocument,
@@ -91,7 +92,7 @@ function studentPage(env, afterId) {
     q.startAt = {
       values: [{
         referenceValue:
-          `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${afterId}`,
+          `${documentsRoot(env)}/students/${afterId}`,
       }],
       before: false,
     };
