@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
-import '../../widgets/common/accreditation_mark.dart';
 
 /// Entry screen: tap to continue, no timer; fixed brand theme.
 class WelcomeScreen extends StatelessWidget {
@@ -19,29 +18,18 @@ class WelcomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Uncropped logo.
+              // The School Management Application logo; nothing school-specific
+              // is shown before a school is chosen.
               Flexible(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 260, maxHeight: 240),
+                  constraints: const BoxConstraints(maxWidth: 320, maxHeight: 320),
                   child: Image.asset(
-                    'assets/icons/app_icon.png',
+                    'assets/images/welcome_logo.png',
                     fit: BoxFit.contain,
-                    semanticLabel: 'Rakai Community School of Nursing logo',
+                    semanticLabel: 'School Management Application logo',
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-              Text(
-                'Welcome to School App',
-                textAlign: TextAlign.center,
-                style: AppTypography.heading2(context).copyWith(color: Colors.white),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'WE SERVE FOR BETTER HEALTH',
-                style: AppTypography.tagline.copyWith(color: AppColors.accent),
-              ),
-              const AccreditationMark(),
               const SizedBox(height: 48),
               SizedBox(
                 width: double.infinity,
