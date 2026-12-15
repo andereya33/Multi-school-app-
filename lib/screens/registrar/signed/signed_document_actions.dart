@@ -208,7 +208,7 @@ extension _SignedDocumentActions on _SignedDocumentScreenState {
   }
 
   Future<void> _savePdf(SignedDocument d, ResultDocument document) async {
-    final logo = await rootBundle.load('assets/images/school_logo.jpg');
+    final logo = (await SchoolRepository().fetchBio()).logo;
     if (!mounted) return;
     final photo = await StudentBioRepository()
         .officialPhoto(StudentNumber.bioKey(d.studentNumber));
@@ -218,7 +218,7 @@ extension _SignedDocumentActions on _SignedDocumentScreenState {
       '${d.kind}_signed_${StudentNumber.bioKey(d.studentNumber)}.pdf',
       resultPdf(
         document,
-        logo: logo.buffer.asUint8List(logo.offsetInBytes, logo.lengthInBytes),
+        logo: logo,
         photo: photo,
         signatures: [
           for (final s in d.signatures)

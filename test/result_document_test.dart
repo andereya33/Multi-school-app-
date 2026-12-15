@@ -107,7 +107,7 @@ void main() {
   });
 
   test('the school badge is placed on the first page', () {
-    final logo = File('assets/images/school_logo.jpg').readAsBytesSync();
+    final logo = File('test/fixtures/sample_logo.jpg').readAsBytesSync();
     expect(jpegSize(logo), (360, 360));
     final pdf = latin1.decode(resultPdf(build(), logo: logo));
     expect(pdf, contains('/Width 360 /Height 360'));
@@ -131,7 +131,7 @@ void main() {
   });
 
   test('the official photo is printed beside the logo', () {
-    final jpeg = File('assets/images/school_logo.jpg').readAsBytesSync();
+    final jpeg = File('test/fixtures/sample_logo.jpg').readAsBytesSync();
     final pdf = latin1.decode(resultPdf(build(), logo: jpeg, photo: jpeg));
     expect(pdf, contains('/Logo Do'));
     expect(pdf, contains('/Photo Do'));

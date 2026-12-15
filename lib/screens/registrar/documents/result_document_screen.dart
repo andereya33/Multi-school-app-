@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/intl.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/utils/result_pdf.dart';
@@ -112,7 +111,7 @@ class _ResultDocumentScreenState extends State<ResultDocumentScreen> {
             ? 'transcript'
             : 'results_Y${_only!.$1}S${_only!.$2}';
     final number = existing?.studentNumber ?? widget.student!.studentNumber;
-    final logo = await rootBundle.load('assets/images/school_logo.jpg');
+    final logo = (await SchoolRepository().fetchBio()).logo;
     final photo = await StudentBioRepository()
         .officialPhoto(StudentNumber.bioKey(number));
     if (!mounted) return;
@@ -121,7 +120,7 @@ class _ResultDocumentScreenState extends State<ResultDocumentScreen> {
       '${kind}_${StudentNumber.bioKey(number)}.pdf',
       resultPdf(
         _document!,
-        logo: logo.buffer.asUint8List(logo.offsetInBytes, logo.lengthInBytes),
+        logo: logo,
         photo: photo,
       ),
     );

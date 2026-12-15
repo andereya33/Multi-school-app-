@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +13,7 @@ import '../../../data/models/result_document_json.dart';
 import '../../../data/models/signed_document.dart';
 import '../../../data/models/staff_account.dart';
 import '../../../data/repositories/notice_repository.dart';
+import '../../../data/repositories/school_repository.dart';
 import '../../../data/repositories/signed_document_repository.dart';
 import '../../../data/repositories/student_bio_repository.dart';
 import '../../../data/repositories/staff_repository.dart';
