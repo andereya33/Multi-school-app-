@@ -4,13 +4,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Whether staff and tutors may register themselves (`system/registration`).
 /// No record means open. The rules refuse new tutor records and staff
 /// applications while it is closed, so hiding the buttons is only a courtesy.
 class RegistrationRepository {
   DocumentReference<Map<String, dynamic>> get _doc =>
-      FirebaseFirestore.instance.collection('system').doc('registration');
+      SchoolDb.firestore.collection('system').doc('registration');
 
   /// Missing or unreadable data counts as open.
   static bool isOpen(Map<String, dynamic>? data) => data?['open'] != false;

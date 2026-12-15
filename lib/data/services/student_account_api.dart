@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
+import '../../core/school/school_context.dart';
 
 /// The Worker refused or could not do a student-account request. [status] is
 /// the HTTP status: 401 a wrong PIN, 403 details that do not match, 409 a
@@ -303,10 +304,10 @@ class StudentAccountApi {
       throw const StudentAccountFailure('Please sign in again.', 401);
     }
     final request = http.Request(method, _uri(path))
-      ..headers.addAll({
+      ..headers.addAll(SchoolContext.withWorkerHeader({
         'Content-Type': 'application/json',
         if (token != null) 'Authorization': 'Bearer $token',
-      })
+      }))
       ..body = method == 'POST' ? jsonEncode(body ?? <String, Object>{}) : '';
     http.Response response;
     try {

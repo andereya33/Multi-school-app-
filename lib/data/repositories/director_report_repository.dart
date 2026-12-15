@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/director_report.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Reports released to Directors. Rules re-check every write: only the
 /// Principal or Deputy releases, and a released report never changes.
@@ -14,7 +15,7 @@ class DirectorReportRepository {
   final FirebaseAuth _auth;
 
   DirectorReportRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _reports =>

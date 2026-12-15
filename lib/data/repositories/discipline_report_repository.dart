@@ -11,13 +11,14 @@ import 'notice_repository.dart';
 import 'trash_repository.dart';
 import '../services/connectivity_guard.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// `discipline_reports`: logging by staff and tutors, and the Registrar's
 /// decision. The rules decide who may do what.
 class DisciplineReportRepository {
   static const _gate = VerificationGate();
 
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _reports =>
       _firestore.collection('discipline_reports');

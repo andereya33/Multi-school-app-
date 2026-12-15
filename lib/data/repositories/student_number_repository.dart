@@ -5,6 +5,7 @@ import '../../core/utils/student_number.dart';
 import '../models/pending_action.dart';
 import '../services/connectivity_guard.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// Public read: checked before sign-in.
 class StudentNumberRepository {
@@ -14,7 +15,7 @@ class StudentNumberRepository {
   final FirebaseAuth? _auth;
 
   StudentNumberRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth;
 
   DocumentReference<Map<String, dynamic>> get _doc =>

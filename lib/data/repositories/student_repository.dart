@@ -8,6 +8,7 @@ import '../models/pending_action.dart';
 import '../services/connectivity_guard.dart';
 import '../services/student_status_hold.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// Admission and lookup. Check number format before [findByStudentNumber].
 class StudentRepository {
@@ -16,7 +17,7 @@ class StudentRepository {
   final FirebaseFirestore _firestore;
 
   StudentRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+      : _firestore = firestore ?? SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _students =>
       _firestore.collection('students');

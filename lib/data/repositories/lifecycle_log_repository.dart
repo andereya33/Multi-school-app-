@@ -1,13 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/lifecycle_log.dart';
+import '../../core/school/school_db.dart';
 
 /// Reads the log of automatic changes made when results were published.
 class LifecycleLogRepository {
   final FirebaseFirestore _firestore;
 
   LifecycleLogRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+      : _firestore = firestore ?? SchoolDb.firestore;
 
   /// Every entry, with when it was written.
   Future<List<LoggedChange>> all() async {

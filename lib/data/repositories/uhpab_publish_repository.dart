@@ -10,6 +10,7 @@ import '../models/uhpab.dart';
 import '../models/uhpab_attempt.dart';
 import '../models/uhpab_registration.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Publishing a semester's UHPAB results. The Registrar's, or an assistant's with his verification. It
 /// reads every student's registration for the semester, works out what the
@@ -22,7 +23,7 @@ class UhpabPublishRepository {
   final FirebaseAuth _auth;
 
   UhpabPublishRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   /// Students read at once while the plan is built.

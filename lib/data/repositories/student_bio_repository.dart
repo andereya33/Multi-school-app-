@@ -6,6 +6,7 @@ import '../../core/errors/app_failure.dart';
 import '../models/pending_action.dart';
 import '../services/connectivity_guard.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// Private bio data; the parents' fee check uses it.
 class StudentBioRepository {
@@ -15,7 +16,7 @@ class StudentBioRepository {
   final FirebaseAuth _auth;
 
   StudentBioRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   static const fields = [

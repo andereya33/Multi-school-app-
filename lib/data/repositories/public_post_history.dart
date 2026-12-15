@@ -8,6 +8,7 @@ import '../models/post_version.dart';
 import '../models/public_post.dart';
 import 'notice_repository.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Edit, hide, remove and log posts. Nothing is erased; rules decide who.
 class PublicPostHistoryRepository {
@@ -15,7 +16,7 @@ class PublicPostHistoryRepository {
   final FirebaseAuth _auth;
 
   PublicPostHistoryRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _posts =>

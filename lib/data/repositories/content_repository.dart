@@ -6,6 +6,7 @@ import '../../core/authorization/tutor_authorization_checker.dart';
 import '../../core/constants/content_types.dart';
 import '../../core/errors/app_failure.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Uploads and archive. NEVER auto-archive older files on
 /// upload.
@@ -18,7 +19,7 @@ class ContentRepository {
     FirebaseFirestore? firestore,
     StorageService? storageService,
     TutorAuthorizationChecker? authChecker,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
+  })  : _firestore = firestore ?? SchoolDb.firestore,
         _storageService = storageService ?? StorageService(),
         _authChecker = authChecker ?? TutorAuthorizationChecker();
 

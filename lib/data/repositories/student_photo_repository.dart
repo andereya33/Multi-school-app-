@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/errors/app_failure.dart';
 import '../services/connectivity_guard.dart';
 import 'profile_repository.dart';
+import '../../core/school/school_db.dart';
 
 /// A student's own daily photo (`student_profiles/{studentKey}`). The official
 /// photo is separate: see StudentBioRepository.
@@ -26,7 +27,7 @@ class StudentPhotoRepository {
         _auth = auth;
 
   DocumentReference<Map<String, dynamic>> _doc(String key) =>
-      (_firestore ?? FirebaseFirestore.instance)
+      (_firestore ?? SchoolDb.firestore)
           .collection('student_profiles')
           .doc(key);
 

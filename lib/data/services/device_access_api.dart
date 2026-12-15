@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
 import 'device_identity.dart';
+import '../../core/school/school_context.dart';
 
 /// The Worker refused or could not do a device or access-code request.
 /// [status] is the HTTP status: 403 means a wrong or missing code, 429 a lockout.
@@ -160,7 +161,8 @@ class DeviceAccessApi {
     Map<String, Object>? body,
     bool signedIn = true,
   }) async {
-    final headers = <String, String>{'Content-Type': 'application/json'};
+    final headers = SchoolContext.withWorkerHeader(
+        <String, String>{'Content-Type': 'application/json'});
     if (signedIn) {
       final user = _auth.currentUser;
       final token = user == null ? null : await user.getIdToken();

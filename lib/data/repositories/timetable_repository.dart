@@ -7,6 +7,7 @@ import '../models/timetable.dart';
 import '../models/trash_item.dart';
 import 'trash_repository.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Timetables; one-shot reads to save quota.
 class TimetableRepository {
@@ -14,7 +15,7 @@ class TimetableRepository {
   final FirebaseAuth _auth;
 
   TimetableRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _col =>

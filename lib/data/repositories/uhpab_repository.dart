@@ -8,10 +8,11 @@ import '../models/uhpab.dart';
 import '../services/storage_service.dart';
 import '../services/verification_gate.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Staff access to UHPAB results; students use UhpabService.
 class UhpabRepository {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = SchoolDb.firestore;
   final StorageService _storage = StorageService();
 
   DocumentReference<Map<String, dynamic>> _doc(String studentNumber) => _firestore

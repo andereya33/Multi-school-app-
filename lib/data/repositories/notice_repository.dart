@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/notice.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Notices: read own only; send limited by kind (rules); Worker sends others.
 class NoticeRepository {
@@ -10,7 +11,7 @@ class NoticeRepository {
   final FirebaseAuth _auth;
 
   NoticeRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   /// How many of the newest notices are shown.

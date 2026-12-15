@@ -7,6 +7,7 @@ import '../models/semester_end.dart';
 import '../models/trash_item.dart';
 import '../services/connectivity_guard.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// `trash` and `settings/semester`. Reading, restoring and emptying are the
 /// Registrar's alone (rules); moving something in is also an assistant's,
@@ -19,7 +20,7 @@ class TrashRepository {
   final FirebaseAuth _auth;
 
   TrashRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   /// A batch holds at most 500 writes; stay well under.

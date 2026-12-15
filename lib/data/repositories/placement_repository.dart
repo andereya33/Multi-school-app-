@@ -6,12 +6,13 @@ import '../services/verification_gate.dart';
 import '../../core/utils/student_number.dart';
 import '../models/placement.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// One doc per student; opened by number, not listed.
 class PlacementRepository {
   static const _gate = VerificationGate();
 
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   DocumentReference<Map<String, dynamic>> _doc(String studentNumber) => _firestore
       .collection('student_placements')

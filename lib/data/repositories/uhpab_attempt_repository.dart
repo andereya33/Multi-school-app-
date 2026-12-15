@@ -8,6 +8,7 @@ import '../models/uhpab_attempt.dart';
 import '../models/uhpab_registration.dart';
 import '../services/verification_gate.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// The attempts ledger and the per-paper registration. The Registrar writes. A
 /// Registrar assistant writes while Auto-verify is on; with it off the change
@@ -19,7 +20,7 @@ import '../services/connectivity_guard.dart';
 /// leave (a new student number) keeps the attempts already used. A
 /// registration belongs to one student number and one semester.
 class UhpabAttemptRepository {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> _sittings(String personId) =>
       _firestore

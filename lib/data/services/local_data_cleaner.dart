@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/school/school_db.dart';
 
 /// Removes what a signed-out person left on the phone: saved records and
 /// downloaded files. Every step is best effort; sign-out never waits on it.
@@ -19,7 +19,7 @@ class LocalDataCleaner {
     Duration wait = const Duration(seconds: 6),
   }) async {
     try {
-      await FirebaseFirestore.instance.waitForPendingWrites().timeout(wait);
+      await SchoolDb.firestore.waitForPendingWrites().timeout(wait);
       return true;
     } on TimeoutException {
       return false;
@@ -74,7 +74,7 @@ class LocalDataCleaner {
     try {
       final prefs = await SharedPreferences.getInstance();
       if (prefs.getBool(_wipePendingKey) != true) return;
-      await FirebaseFirestore.instance.clearPersistence();
+      await SchoolDb.firestore.clearPersistence();
       await prefs.remove(_wipePendingKey);
       await prefs.remove(_wipeUidKey);
     } catch (_) {

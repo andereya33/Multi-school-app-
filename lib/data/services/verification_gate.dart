@@ -1,9 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/pending_action.dart';
 import '../repositories/verification_repository.dart';
 import 'connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Call before a write an assistant or the Deputy may make: returns if allowed, else queues it
 /// and throws [SentForApproval].
@@ -57,7 +57,7 @@ class VerificationGate {
   Future<Map<String, dynamic>?> _waiting(PendingType type) async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return null; // The repository reports this itself.
-    final firestore = FirebaseFirestore.instance;
+    final firestore = SchoolDb.firestore;
     final Map<String, dynamic>? staff;
     final Map<String, dynamic>? switches;
     try {
@@ -97,7 +97,7 @@ Future<String> recordLabel(
   String fallback = 'a record',
 }) async {
   try {
-    final data = (await FirebaseFirestore.instance.doc(path).get()).data();
+    final data = (await SchoolDb.firestore.doc(path).get()).data();
     return data?[field] as String? ?? fallback;
   } on FirebaseException {
     return fallback;

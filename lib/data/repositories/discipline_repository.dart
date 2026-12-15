@@ -6,13 +6,14 @@ import '../services/verification_gate.dart';
 import '../../core/utils/student_number.dart';
 import '../models/discipline_case.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// `discipline_cases`: private record. `student_discipline`: visible cases
 /// only.
 class DisciplineRepository {
   static const _gate = VerificationGate();
 
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _cases =>
       _firestore.collection('discipline_cases');

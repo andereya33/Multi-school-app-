@@ -9,6 +9,7 @@ import '../services/auth_service.dart';
 import 'account_exit_repository.dart';
 import 'trash_repository.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Tutor accounts and assignments. Tutors cannot self-assign (rules enforce).
 class TutorRepository {
@@ -18,7 +19,7 @@ class TutorRepository {
   TutorRepository({
     FirebaseFirestore? firestore,
     AuthService? authService,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
+  })  : _firestore = firestore ?? SchoolDb.firestore,
         _authService = authService ?? AuthService();
 
   CollectionReference<Map<String, dynamic>> get _tutors =>

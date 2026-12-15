@@ -6,6 +6,7 @@ import '../models/leader_replacement.dart';
 import '../models/termination.dart';
 import '../services/connectivity_guard.dart';
 import 'principal_action_repository.dart';
+import '../../core/school/school_db.dart';
 
 /// Handover, replacing a lost Leading Director, and removing or reinstating a
 /// Director.
@@ -15,7 +16,7 @@ class LeadershipRepository {
   final FirebaseAuth _auth;
 
   LeadershipRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _staff =>

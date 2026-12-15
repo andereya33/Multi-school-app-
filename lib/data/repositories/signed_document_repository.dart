@@ -3,12 +3,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/signed_document.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Stored result documents (`signed_documents`). The rules decide who may do
 /// what; the messages here say what went wrong in plain words.
 class SignedDocumentRepository {
   CollectionReference<Map<String, dynamic>> get _col =>
-      FirebaseFirestore.instance.collection('signed_documents');
+      SchoolDb.firestore.collection('signed_documents');
 
   String get _uid {
     final uid = FirebaseAuth.instance.currentUser?.uid;

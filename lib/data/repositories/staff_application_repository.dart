@@ -8,6 +8,7 @@ import '../../core/constants/staff_roles.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/staff_application.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Staff applications (`staff_applications/{uid}`). The rules decide who may
 /// write; Principal level reads them all, an applicant reads their own.
@@ -21,7 +22,7 @@ class StaffApplicationRepository {
 
   FirebaseAuth get _auth => _injectedAuth ?? FirebaseAuth.instance;
 
-  FirebaseFirestore get _firestore => _injected ?? FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => _injected ?? SchoolDb.firestore;
 
   DocumentReference<Map<String, dynamic>> _ref(String uid) =>
       _firestore.collection('staff_applications').doc(uid);

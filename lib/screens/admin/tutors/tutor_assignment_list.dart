@@ -1,9 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../data/models/tutor_assignment.dart';
 import '../../../data/repositories/tutor_repository.dart';
 import '../../../providers/tutor_provider.dart';
+import '../../../core/school/school_db.dart';
 
 /// A tutor's subjects, each with a Remove button. Removing moves the
 /// assignment to the Trash, or sends it to the Registrar for approval while
@@ -28,7 +28,7 @@ class _TutorAssignmentListState extends State<TutorAssignmentList> {
 
   Future<String> _subjectName(String subjectId) async {
     try {
-      final doc = await FirebaseFirestore.instance
+      final doc = await SchoolDb.firestore
           .collection('subjects')
           .doc(subjectId)
           .get();

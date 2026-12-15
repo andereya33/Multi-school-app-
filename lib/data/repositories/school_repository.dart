@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/school_bio.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// The school bio and each Director's own profile.
 class SchoolRepository {
@@ -11,7 +12,7 @@ class SchoolRepository {
   final FirebaseAuth _auth;
 
   SchoolRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   DocumentReference<Map<String, dynamic>> get _bio =>

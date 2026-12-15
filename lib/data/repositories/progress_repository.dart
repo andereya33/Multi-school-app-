@@ -2,13 +2,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../core/errors/app_failure.dart';
 import '../models/topic_progress.dart';
+import '../../core/school/school_db.dart';
 
 /// Reads and writes teaching progress (`topic_progress`).
 class ProgressRepository {
   final FirebaseFirestore _firestore;
 
   ProgressRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+      : _firestore = firestore ?? SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _progress =>
       _firestore.collection('topic_progress');

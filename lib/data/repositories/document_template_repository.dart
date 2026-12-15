@@ -3,11 +3,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/result_document.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Result slip wording (`settings/documents`).
 class DocumentTemplateRepository {
   DocumentReference<Map<String, dynamic>> get _doc =>
-      FirebaseFirestore.instance.collection('settings').doc('documents');
+      SchoolDb.firestore.collection('settings').doc('documents');
 
   Future<DocumentTemplate> load() async {
     try {

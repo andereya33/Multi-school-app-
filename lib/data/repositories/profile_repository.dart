@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/errors/app_failure.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// A staff member's or tutor's phone and photo (`profiles/{uid}`).
 class UserProfile {
@@ -22,7 +23,7 @@ class ProfileRepository {
       : _firestore = firestore,
         _auth = auth;
 
-  FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
+  FirebaseFirestore get _db => _firestore ?? SchoolDb.firestore;
   String? get _uid => (_auth ?? FirebaseAuth.instance).currentUser?.uid;
 
   /// Rises on every change, so avatars on screen reload.

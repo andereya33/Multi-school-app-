@@ -9,6 +9,8 @@ import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/student_question.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
+import '../../core/school/school_context.dart';
 
 class QuestionFailure extends AppFailure {
   const QuestionFailure(super.message);
@@ -17,7 +19,7 @@ class QuestionFailure extends AppFailure {
 /// Student questions. The Worker creates them; rules decide who reads,
 /// answers and removes.
 class QuestionRepository {
-  FirebaseFirestore get _db => FirebaseFirestore.instance;
+  FirebaseFirestore get _db => SchoolDb.firestore;
   User? get _user => FirebaseAuth.instance.currentUser;
   CollectionReference<Map<String, dynamic>> get _all =>
       _db.collection('student_questions');
@@ -58,10 +60,10 @@ class QuestionRepository {
     try {
       response = await http.post(
         Uri.parse('${StorageConfig.baseUrl}/questions'),
-        headers: {
+        headers: SchoolContext.withWorkerHeader({
           'Authorization': 'Bearer ${await _user?.getIdToken()}',
           'Content-Type': 'application/json',
-        },
+        }),
         body: jsonEncode({'itemId': itemId, 'text': text}),
       );
     } catch (_) {
@@ -99,7 +101,8 @@ class QuestionRepository {
     try {
       final response = await http.get(
         Uri.parse('${StorageConfig.baseUrl}/questions/$id/photo'),
-        headers: {'Authorization': 'Bearer ${await _user?.getIdToken()}'},
+        headers: SchoolContext.withWorkerHeader(
+            {'Authorization': 'Bearer ${await _user?.getIdToken()}'}),
       );
       return response.statusCode == 200 ? response.bodyBytes : null;
     } catch (_) {

@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/staff_position.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Custom positions; public read, Principal level writes.
 class StaffPositionRepository {
@@ -19,7 +20,7 @@ class StaffPositionRepository {
 
   // Lazy, so construction doesn't touch Firebase.
   FirebaseFirestore get _firestore =>
-      _injectedFirestore ?? FirebaseFirestore.instance;
+      _injectedFirestore ?? SchoolDb.firestore;
   FirebaseAuth get _auth => _injectedAuth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _positions =>

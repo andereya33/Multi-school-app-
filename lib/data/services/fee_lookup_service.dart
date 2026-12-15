@@ -5,6 +5,7 @@ import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/fee_view.dart';
 import '../models/student_fee.dart';
+import '../../core/school/school_context.dart';
 
 /// Fees via the Worker; nothing is stored.
 class FeeLookupService {
@@ -56,10 +57,10 @@ class FeeLookupService {
       final response = await _client
           .post(
             Uri.parse('${_baseUrl.replaceAll(RegExp(r'/+$'), '')}/fees'),
-            headers: {
+            headers: SchoolContext.withWorkerHeader({
               'Content-Type': 'application/json',
               if (token != null) 'Authorization': 'Bearer $token',
-            },
+            }),
             body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 30));

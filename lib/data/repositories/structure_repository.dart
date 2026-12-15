@@ -8,6 +8,7 @@ import '../../core/constants/course_catalogue.dart';
 import '../../core/errors/app_failure.dart';
 import 'trash_repository.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Subject reads and writes; validates year/semester. Permissions are in the
 /// rules.
@@ -15,7 +16,7 @@ class StructureRepository {
   final FirebaseFirestore _firestore;
 
   StructureRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+      : _firestore = firestore ?? SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _subjects =>
       _firestore.collection('subjects');

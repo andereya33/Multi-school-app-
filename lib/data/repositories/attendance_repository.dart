@@ -5,12 +5,13 @@ import '../models/pending_action.dart';
 import '../services/verification_gate.dart';
 import '../../core/utils/student_number.dart';
 import '../models/attendance.dart';
+import '../../core/school/school_db.dart';
 
 /// One doc per student; own by number, search staff only.
 class AttendanceRepository {
   static const _gate = VerificationGate();
 
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _records =>
       _firestore.collection('student_attendance');

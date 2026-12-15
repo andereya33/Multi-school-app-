@@ -5,10 +5,11 @@ import '../../core/errors/app_failure.dart';
 import '../models/pending_action.dart';
 import '../services/approval_announcer.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Auto-verify switches and pending actions.
 class VerificationRepository {
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   DocumentReference<Map<String, dynamic>> get _switches =>
       _firestore.collection('settings').doc('autoVerify');

@@ -7,6 +7,7 @@ import '../../core/errors/app_failure.dart';
 import '../models/semester_calendar.dart';
 import '../models/semester_end.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// `settings/semester`: the semester calendar. The Registrar and his assistants (rules). The
 /// Worker's own markers on the document are never touched from here.
@@ -15,7 +16,7 @@ class SemesterCalendarRepository {
   final FirebaseAuth _auth;
 
   SemesterCalendarRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   DocumentReference<Map<String, dynamic>> get _doc =>

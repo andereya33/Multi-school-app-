@@ -6,6 +6,7 @@ import '../services/verification_gate.dart';
 import '../../core/utils/student_number.dart';
 import '../models/coursework.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// `coursework`: private working record. `student_results`: published only,
 /// readable by number, not listable.
@@ -20,7 +21,7 @@ class CourseworkRepository {
         _injectedAuth = auth;
 
   FirebaseFirestore get _firestore =>
-      _injectedFirestore ?? FirebaseFirestore.instance;
+      _injectedFirestore ?? SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _coursework =>
       _firestore.collection('coursework');

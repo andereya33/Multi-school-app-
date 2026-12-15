@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
 import '../models/uhpab.dart';
+import '../../core/school/school_context.dart';
 
 /// UHPAB results via the Worker (applies the fee block). The student is known
 /// by the sign-in token: the Worker takes the number from the account's link
@@ -38,10 +39,10 @@ class UhpabService {
       final response = await _client
           .post(
             Uri.parse('${_baseUrl.replaceAll(RegExp(r'/+$'), '')}/uhpab'),
-            headers: {
+            headers: SchoolContext.withWorkerHeader({
               'Content-Type': 'application/json',
               'Authorization': 'Bearer $token',
-            },
+            }),
             body: jsonEncode({}),
           )
           .timeout(const Duration(seconds: 30));

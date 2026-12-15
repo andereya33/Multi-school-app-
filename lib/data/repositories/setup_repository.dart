@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 
 import '../../core/errors/app_failure.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// First-run setup. `system/setup` is created once, in the same batch as the
 /// Leading Director's record.
@@ -13,7 +14,7 @@ class SetupRepository {
   final FirebaseFirestore _firestore;
 
   SetupRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+      : _firestore = firestore ?? SchoolDb.firestore;
 
   /// True once set up. A throw means unknown, never "not set up".
   Future<bool> isSetupComplete() async {
@@ -28,7 +29,7 @@ class SetupRepository {
     await ConnectivityGuard.requireOnline();
     final app = await _secondaryApp();
     final auth = FirebaseAuth.instanceFor(app: app);
-    final firestore = FirebaseFirestore.instanceFor(app: app);
+    final firestore = SchoolDb.firestoreFor(app);
 
     final User user;
     try {

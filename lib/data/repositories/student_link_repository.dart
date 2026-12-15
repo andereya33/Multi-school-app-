@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../core/school/school_db.dart';
 
 /// The student a sign-in account is tied to (`student_links/{uid}`). Only the
 /// Worker writes it; the account's owner can read their own.
@@ -20,7 +21,7 @@ class StudentLinkRepository {
     : _firestoreOverride = firestore;
 
   FirebaseFirestore get _firestore =>
-      _firestoreOverride ?? FirebaseFirestore.instance;
+      _firestoreOverride ?? SchoolDb.firestore;
 
   /// Null when this account has no link. With [cacheFirst] a link saved on the
   /// phone is used when the server cannot be reached.

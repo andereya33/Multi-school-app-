@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../../core/constants/storage_config.dart';
 import '../../core/errors/app_failure.dart';
+import '../../core/school/school_context.dart';
 
 class NotificationRecipient {
   final String uid;
@@ -132,7 +133,7 @@ class NotificationApi {
     if (user == null) throw const UnauthorizedActionFailure('Please sign in again.');
     final token = await user.getIdToken();
     if (token == null) throw const UnauthorizedActionFailure('Please sign in again.');
-    return {'Authorization': 'Bearer $token'};
+    return SchoolContext.withWorkerHeader({'Authorization': 'Bearer $token'});
   }
 
   Future<Map<String, dynamic>> _post(String path, Map<String, Object> body) async {

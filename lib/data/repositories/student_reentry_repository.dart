@@ -11,6 +11,7 @@ import '../services/connectivity_guard.dart';
 import '../services/student_status_hold.dart';
 import '../services/verification_gate.dart';
 import 'student_bio_repository.dart';
+import '../../core/school/school_db.dart';
 
 /// Re-entering a held student (pushed back, or back from leave) under a new
 /// record and student number, and the movement history. Fees, coursework,
@@ -26,7 +27,7 @@ class StudentReentryRepository {
   final FirebaseAuth _auth;
 
   StudentReentryRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _students =>

@@ -6,6 +6,7 @@ import '../models/intake.dart';
 import '../models/pending_action.dart';
 import '../services/connectivity_guard.dart';
 import '../services/verification_gate.dart';
+import '../../core/school/school_db.dart';
 
 /// `intakes/{label}`: admission intakes. The Registrar creates them, closes
 /// and reopens admission, marks them UHPAB-verified (which closes them for
@@ -19,7 +20,7 @@ class IntakeRepository {
   final FirebaseAuth _auth;
 
   IntakeRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _intakes =>

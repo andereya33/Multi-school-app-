@@ -7,6 +7,7 @@ import '../models/pending_action.dart';
 import '../services/verification_gate.dart';
 import '../../core/utils/student_number.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 part 'fee_numbers_guardians.dart';
 part 'fee_class_tuition.dart';
@@ -19,7 +20,7 @@ class FeeRepository {
   static const _gate = VerificationGate();
 
   FeeRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _fees =>

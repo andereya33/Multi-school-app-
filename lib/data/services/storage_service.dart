@@ -6,6 +6,7 @@ import '../../core/constants/storage_config.dart';
 import '../../core/constants/upload_rules.dart';
 import '../../core/errors/app_failure.dart';
 import '../../core/utils/safe_file_name.dart';
+import '../../core/school/school_context.dart';
 
 /// Storage Worker client (R2). The Worker enforces access; app checks only fail
 /// early.
@@ -96,7 +97,8 @@ class StorageService {
   Future<Map<String, String>> optionalHeaders() async {
     final token =
         await (_auth ?? FirebaseAuth.instance).currentUser?.getIdToken();
-    return token == null ? {} : {'Authorization': 'Bearer $token'};
+    return SchoolContext.withWorkerHeader(
+        token == null ? <String, String>{} : {'Authorization': 'Bearer $token'});
   }
 
   /// Download. Staff, tutors and students all send their sign-in token; a
@@ -154,7 +156,7 @@ class StorageService {
     if (token == null) {
       throw const UnauthorizedActionFailure('Please sign in again.');
     }
-    return {'Authorization': 'Bearer $token'};
+    return SchoolContext.withWorkerHeader({'Authorization': 'Bearer $token'});
   }
 
   String? _errorFrom(http.Response response) {

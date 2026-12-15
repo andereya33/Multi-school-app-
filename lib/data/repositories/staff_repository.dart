@@ -12,6 +12,7 @@ import '../../core/utils/phone_number.dart';
 import '../models/staff_account.dart';
 import '../services/connectivity_guard.dart';
 import 'principal_action_repository.dart';
+import '../../core/school/school_db.dart';
 
 part 'staff_creation.dart';
 
@@ -26,7 +27,7 @@ class StaffRepository {
   StaffRepository({
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
+  })  : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _staff =>

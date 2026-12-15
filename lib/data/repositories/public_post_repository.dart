@@ -10,6 +10,7 @@ import '../../core/errors/app_failure.dart';
 import '../models/public_post.dart';
 import '../services/storage_service.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// A picture or document chosen for a new post.
 typedef PostFile = ({String name, File file});
@@ -27,7 +28,7 @@ class PublicPostRepository {
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
     StorageService? storage,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
+  })  : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance,
         _storage = storage ?? StorageService();
 

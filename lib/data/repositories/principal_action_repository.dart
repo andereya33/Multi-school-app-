@@ -9,6 +9,7 @@ import '../../core/errors/app_failure.dart';
 import '../models/principal_termination.dart';
 import '../models/termination.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// What Directors do about the Principal. Rules re-check every write.
 class PrincipalActionRepository {
@@ -18,7 +19,7 @@ class PrincipalActionRepository {
   final FirebaseAuth _auth;
 
   PrincipalActionRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
-      : _firestore = firestore ?? FirebaseFirestore.instance,
+      : _firestore = firestore ?? SchoolDb.firestore,
         _auth = auth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _staff =>

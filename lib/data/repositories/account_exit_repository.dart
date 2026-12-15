@@ -8,10 +8,11 @@ import '../models/departed_work.dart';
 import '../models/termination.dart';
 import '../models/tutor_account.dart';
 import '../services/connectivity_guard.dart';
+import '../../core/school/school_db.dart';
 
 /// Terminate, reinstate, clear, and handle files; rules decide who.
 class AccountExitRepository {
-  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => SchoolDb.firestore;
 
   CollectionReference<Map<String, dynamic>> get _staff =>
       _firestore.collection('staff');
